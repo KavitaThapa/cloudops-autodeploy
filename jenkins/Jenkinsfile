@@ -1,0 +1,27 @@
+pipeline {
+     agent any
+
+    stages {
+        stage('build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+    
+         stage ('Test') {
+            steps {
+                echo 'Running automated tests'
+                sh 'python3 -m pytest -v'
+            }
+         }
+        
+        stage ('Docker build') {
+            steps {
+                echo 'Building Docker image'
+                sh 'docker build -t cloudops-autodeploy:v1 -f docker/Dockerfile .'
+            }
+        }
+    
+    } 
+
+}

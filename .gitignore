@@ -1,0 +1,21 @@
+# Python cache files
+__pycache__/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variable and secrets
+.env
+.env.*
+
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# macOS files
+.DS_Store
