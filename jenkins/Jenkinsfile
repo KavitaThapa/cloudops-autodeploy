@@ -26,7 +26,7 @@ pipeline {
         stage ('Docker build') {
             steps {
                 echo 'Building Docker image'
-                sh '/usr/local/bin/docker build -t cloudops-autodeploy:v1 -f docker/Dockerfile .'
+                sh 'PATH=/usr/local/bin:/usr/bin:/bin:$PATH /usr/local/bin/docker build -t cloudops-autodeploy:v1 -f docker/Dockerfile .'
             }
         }
     
