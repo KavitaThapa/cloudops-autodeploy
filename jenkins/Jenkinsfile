@@ -30,6 +30,29 @@ pipeline {
             }
         }
     
+        
+        stage('Deploy to AWS EC2') {
+            steps {
+                echo 'Deploying application to AWS EC2'
+
+                sshagent(credentials: ['aws-ec2-key']) {
+                    sh '''
+                        mkdir -p ~/.ssh
+                        ssh-keyscan -H 43.205.140.218 >> ~/.ssh/known_hosts
+                        ssh -o StrictHostKeyChecking=yes ubuntu@43.205.140.218 '
+                            set -e
+                            cd ~/cloudops-autodeploy
+                            git pull
+                            sudo docker build -t cloudops-autodeploy:v1 -f docker/Dockerfile .
+                            sudo docker rm -f cloudops-app || true
+                            sudo docker run -d --restart unless-stopped --name cloudops-app -p 5001:5001 cloudops-autodeploy:v1
+                        '
+                    '''
+                }
+            }
+        }
+
+  
     } 
 
 }
