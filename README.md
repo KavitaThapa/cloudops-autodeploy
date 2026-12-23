@@ -74,6 +74,14 @@ The Jenkins pipeline contains five stages:
 4. **Docker Build:** Builds the Docker image.
 5. **Deploy to AWS EC2:** Connects to the EC2 server, pulls the latest GitHub changes, builds the Docker image, and runs the updated application container.
 
+## Project Screenshots
+
+### Jenkins CI/CD Pipeline
+
+The screenshot below shows the Jenkins pipeline execution and its stages.
+
+![Jenkins Pipeline Success](Screenshots/jenkins-pipeline-success.png)
+
 ## AWS Infrastructure
 
 Terraform provisions the following infrastructure:
