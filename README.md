@@ -82,6 +82,18 @@ The screenshot below shows the Jenkins pipeline execution and its stages.
 
 ![Jenkins Pipeline Success](Screenshots/jenkins-pipeline-success.png)
 
+### Docker Container Running on AWS EC2
+
+The screenshot below shows the CloudOps AutoDeploy application running inside a Docker container on an AWS EC2 instance.
+
+![Docker Container on EC2](Screenshots/ec2-docker-container.png)
+
+### Application Health Check
+
+The screenshot below confirms that the deployed Flask application is responding successfully through its health endpoint.
+
+![Application Health Check](Screenshots/application-health-check.png)
+
 ## AWS Infrastructure
 
 Terraform provisions the following infrastructure:
